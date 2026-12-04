@@ -25,7 +25,7 @@ except ImportError:
 
 # Config
 CLAUDE_MODEL = "claude-sonnet-5-5"
-MAX_CLAUDE_TOKENS = 4000
+MAX_CLAUDE_TOKENS = 16000
 PROJECTS_FILE = "projects.json"
 COST_PER_TOKEN = 0.00001  # USD per token
 
@@ -129,11 +129,12 @@ Questions:
         xml_template +
         f"\nRaw Responses:\n{raw}\n"
     )
-    with st.spinner("🤖 Claude is thinking…"):
-        response = client.messages.create(
+        with st.spinner("🤖 Claude is thinking…"):
+        msg = client.messages.create(
             model=CLAUDE_MODEL, max_tokens=MAX_CLAUDE_TOKENS,
-            messages=[{"role":"user","content":prompt}]
-        ).content[0].text.strip()
+            messages=[{"role": "user", "content": prompt}]
+        )
+        response = "".join(b.text for b in msg.content if b.type == "text").strip()
 
     # XML parsing
     m = re.search(r"<Summary>[\s\S]*?</Summary>", response)
