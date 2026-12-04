@@ -132,7 +132,6 @@ Questions:
     with st.spinner("🤖 Claude is thinking…"):
         response = client.messages.create(
             model=CLAUDE_MODEL, max_tokens=MAX_CLAUDE_TOKENS,
-            temperature=0.3,
             messages=[{"role":"user","content":prompt}]
         ).content[0].text.strip()
 
