@@ -25,7 +25,7 @@ except ImportError:
 
 # Config
 CLAUDE_MODEL = "claude-sonnet-5-5"
-MAX_CLAUDE_TOKENS = 40000
+MAX_CLAUDE_TOKENS = 16000
 PROJECTS_FILE = "projects.json"
 COST_PER_TOKEN = 0.00001  # USD per token
 
