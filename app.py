@@ -130,11 +130,11 @@ Questions:
         f"\nRaw Responses:\n{raw}\n"
     )
         with st.spinner("🤖 Claude is thinking…"):
-        msg = client.messages.create(
-            model=CLAUDE_MODEL, max_tokens=MAX_CLAUDE_TOKENS,
-            messages=[{"role": "user", "content": prompt}]
-        )
-        response = "".join(b.text for b in msg.content if b.type == "text").strip()
+            msg = client.messages.create(
+                model=CLAUDE_MODEL, max_tokens=MAX_CLAUDE_TOKENS,
+                messages=[{"role": "user", "content": prompt}]
+            )
+            response = "".join(b.text for b in msg.content if b.type == "text").strip()
 
     # XML parsing
     m = re.search(r"<Summary>[\s\S]*?</Summary>", response)
